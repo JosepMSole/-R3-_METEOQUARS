@@ -1,0 +1,44 @@
+{
+  "manifest_version": 3,
+  "name": "Meteoquars",
+  "version": "1.4",
+  "description": "Barra superior amb meteo Open-Meteo, rellotge creatiu i icones animades.",
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "https://api.open-meteo.com/*",
+    "https://geocoding-api.open-meteo.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "content-script.js"
+      ],
+      "run_at": "document_end"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "clock.js",
+        "p5.min.js",
+        "icons/weather-sun.gif",
+        "icons/weather-partly.gif",
+        "icons/weather-cloud.gif",
+        "icons/weather-rain.gif",
+        "icons/weather-storm.gif"
+      ],
+      "matches": [
+        "<all_urls>"
+      ]
+    }
+  ],
+  "icons": {
+    "48": "icons/icon48.png",
+    "96": "icons/icon96.png"
+  }
+}
